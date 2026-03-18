@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BikeZone | Feel the Speed</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* CSS STYLES */
+        :root {
+            --primary-red: #e63946;
+            --bg-black: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --text-white: #ffffff;
+            --text-gray: #a0a0a0;
+            --input-bg: #151515;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background: rgba(0, 0, 0, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 28px; font-weight: 800; }
+        .logo span { color: var(--primary-red); }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a { text-decoration: none; color: var(--text-white); font-weight: 400; transition: 0.3s; }
+        nav ul li a:hover { color: var(--primary-red); }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: 4.5rem; font-weight: 800; line-height: 1; }
+        .hero h1 span { color: var(--primary-red); }
+        .hero p { font-size: 1.5rem; margin: 20px 0; color: var(--text-gray); }
+
+        .btn-main {
+            background-color: var(--primary-red);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-main:hover { background-color: #ff4d5a; transform: scale(1.05); }
+
+        /* Bikes Section */
+        .section-container { padding: 100px 10%; text-align: center; }
+        .section-title { font-size: 2.5rem; margin-bottom: 10px; }
+        .section-title span { color: var(--primary-red); }
+        .subtitle { color: var(--text-gray); margin-bottom: 50px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .bike-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: left;
+            transition: 0.4s;
+        }
+
+        .bike-card:hover { transform: translateY(-10px); }
+        .bike-card img { width: 100%; height: 250px; object-fit: cover; }
+
+        .card-info { padding: 25px; }
+        .card-info h3 { font-size: 1.5rem; margin-bottom: 5px; }
+        .price { color: var(--primary-red); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+        .card-info p { color: var(--text-gray); font-size: 0.95rem; margin-bottom: 20px; }
+
+25020090044_chakrika reddy, [2/25/2026 12:22 AM]
+.view-btn {
+            background: #252525;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .view-btn:hover { background: #333; }
+
+        /* Features/About Section */
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .feature-box {
+            border: 1px solid #333;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+        }
+
+        .feature-box i { color: var(--primary-red); font-size: 1.5rem; }
+
+        /* Contact Section */
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            background: var(--input-bg);
+            border: 1px solid #333;
+            color: white;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            background: #050505;
+            margin-top: 50px;
+        }
+
+        .socials { margin-bottom: 20px; }
+        .socials a { color: var(--text-gray); font-size: 1.5rem; margin: 0 15px; transition: 0.3s; }
+        .socials a:hover { color: var(--primary-red); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .features { grid-template-columns: 1fr; }
+            nav ul { display: none; } /* Simplified for mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Bike<span>Zone</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#bikes">Bikes</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Welcome to <br><span>BikeZone</span> Showroom</h1>
+        <p>Feel the Speed. Own the Road.</p>
+        <a href="#bikes" class="btn-main">Explore Bikes</a>
+    </section>
+
+25020090044_chakrika reddy, [2/25/2026 12:22 AM]
+<section id="bikes" class="section-container">
+        <p class="subtitle">Explore our handpicked collection of the finest motorcycles</p>
+        <div class="grid">
+            <div class="bike-card">
+                <img src="https://images.unsplash.com/photo-1558981285-6f0c94958bb6?q=80&w=1000" alt="Royal Enfield">
+                <div class="card-info">
+                    <h3>Royal Enfield Classic 350</h3>
+                    <p class="price">₹1,93,000</p>
+                    <p>Timeless design with modern performance. The ultimate cruiser for open roads.</p>
+                    <button class="view-btn">View Details</button>
+                </div>
+            </div>
+            <div class="bike-card">
+                <img src="https://images.unsplash.com/photo-1622185135505-2d795003994a?q=80&w=1000" alt="Yamaha R15">
+                <div class="card-info">
+                    <h3>Yamaha R15</h3>
+                    <p class="price">₹1,82,000</p>
+                    <p>Track-inspired sportbike delivering razor-sharp handling and thrilling speed.</p>
+                    <button class="view-btn">View Details</button>
+                </div>
+            </div>
+            <div class="bike-card">
+                <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=1000" alt="KTM Duke">
+                <div class="card-info">
+                    <h3>KTM Duke 390</h3>
+                    <p class="price">₹3,11,000</p>
+                    <p>Raw power meets street agility. Born to dominate the urban jungle.</p>
+                    <button class="view-btn">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-container" style="background: #111;">
+        <h2 class="section-title">About <span>Us</span></h2>
+        <p class="subtitle" style="max-width: 800px; margin: 0 auto 40px;">BikeZone is your one-stop destination for premium motorcycles. With years of experience in the industry, we bring you the best bikes at unbeatable prices.</p>
+        <div class="features">
+            <div class="feature-box"><i class="fas fa-check-circle"></i> Wide range of bikes from top brands</div>
+            <div class="feature-box"><i class="fas fa-check-circle"></i> Affordable pricing & best deals</div>
+            <div class="feature-box"><i class="fas fa-check-circle"></i> Flexible EMI options available</div>
+            <div class="feature-box"><i class="fas fa-check-circle"></i> Trusted service & genuine parts</div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-container">
+        <h2 class="section-title">Contact <span>Us</span></h2>
+        <p class="subtitle">Have a question? Get in touch with us!</p>
+        <form class="contact-form" id="bikeForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="tel" placeholder="Your Phone">
+            <textarea placeholder="Your Message" rows="5"></textarea>
+            <button type="submit" class="btn-main">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <div class="socials">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p>&copy; 2026 BikeZone Showroom | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // JAVASCRIPT
+        document.getElementById('bikeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Your message has been sent successfully! Our team will contact you soon.');
+            this.reset();
+        });
+
+25020090044_chakrika reddy, [2/25/2026 12:22 AM]
+// Smooth Scroll effect for Nav links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = document.querySelector(this.getAttribute('href'));
+                section.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
